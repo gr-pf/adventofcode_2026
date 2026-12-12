@@ -1,7 +1,12 @@
 INPUT = []
+INPUT_EXAMPLE = []
 with open(file="11_input.txt", mode="r", encoding="utf-8") as f:
     for line in f:
         INPUT.append(line[6:].strip().split(" "))
+
+with open(file="11_input_example.txt", mode="r", encoding="utf-8") as f:
+    for line in f:
+        INPUT_EXAMPLE.append(line[6:].strip().split(" "))
 
 
 def check_condition(current: int, condition: str, arg2: int) -> bool:
@@ -38,10 +43,13 @@ def process_line(current: int, line: list[str]) -> int:
 
 def get_solution_part1(inputs: list[list[str]], init: int = 2026) -> int:
     current = init
-    for line in INPUT:
+    for line in inputs:
         current = process_line(current, line)
     return current
 
 
 process_code = get_solution_part1(INPUT)
 print(f"La solution part 1: {process_code}")
+
+test_code = get_solution_part1(INPUT_EXAMPLE, 412)
+print(f"Le test part 2: {test_code}")
