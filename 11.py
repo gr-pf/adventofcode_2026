@@ -71,8 +71,50 @@ def reverse_operation_acc(current: int, operator: str, arg1: int) -> int:
         return arg1 - current
 
 
-# def reverse_check_condition(current: int, condition: str, arg2: int) -> bool:
-#     if condition == "<":
-#         return current < arg2
-#     else:
-#         return current > arg2
+def reverse_process_line(currents: list[int], line: list[str]) -> list[int]:
+    candidates: set[int] = set()
+    arg1_str = line[0] if line[0] != "acc" else line[2]
+    arg1: int = int(arg1_str)
+    operator = line[1]
+    if len(line) == 3:
+        for current in currents:
+            candidates.add(
+                reverse_operation_acc(current=current, operator=operator, arg1=arg1)
+            )
+        return list(candidates)
+
+    condition = line[5]
+    arg2_str = line[6]
+    arg2: int = int(arg2_str)
+
+    for current in currents:
+        if not check_condition(current=current, condition=condition, arg2=arg2):
+            candidates.add(current)
+        new_current = reverse_operation_acc(
+            current=current, operator=operator, arg1=arg1
+        )
+        if check_condition(current=new_current, condition=condition, arg2=arg2):
+            candidates.add(new_current)
+
+    return list(candidates)
+
+
+def get_solution_part2(inputs: list[list[str]], init: list[int]) -> list[int]:
+    currents = init
+
+    for count, line in enumerate(inputs):
+        currents = reverse_process_line(currents, line)
+
+        print(f"Line #{count}: taille de la liste {len(currents)}")
+
+    return currents
+
+
+coord_list = get_solution_part2(INPUT[::-1], [2026])
+print(f"La liste de coord pour la solution part 2: {coord_list}")
+print(f"La taille de la liste de coord pour la solution part 2: {len(coord_list)}")
+# coord_list_example = get_solution_part2(INPUT_EXAMPLE[::-1], [2026])
+# print(f"La liste de coord pour l'exemple de la part 2: {coord_list_example}")
+# print(
+#     f"La liste de coord pour l'exemple de la part 2 est de taille : {len(coord_list_example)}"
+# )
